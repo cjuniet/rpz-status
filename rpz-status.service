@@ -1,0 +1,22 @@
+[Unit]
+Description=TFT status panel on tty1
+# Start early: the panel needs neither the network nor user sessions.
+DefaultDependencies=no
+After=systemd-remount-fs.service
+Conflicts=getty@tty1.service shutdown.target
+Before=shutdown.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/rpz-status
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
